@@ -1,0 +1,66 @@
+﻿@page
+@model TallerReparacionesWeb.Pages.EquiposModel
+
+<h1>Equipos</h1>
+
+<form method="post">
+
+    <label>ID:</label>
+    <input asp-for="EquipoId" />
+
+    <br /><br />
+
+    <label>Nombre Equipo:</label>
+    <input asp-for="NombreEquipo" />
+
+    <br /><br />
+
+    <label>Marca:</label>
+    <input asp-for="Marca" />
+
+    <br /><br />
+
+    <label>Usuario ID:</label>
+    <input asp-for="UsuarioId" />
+
+    <br /><br />
+
+    <button type="submit" asp-page-handler="Guardar">
+        Guardar
+    </button>
+
+    <button type="submit" asp-page-handler="Actualizar">
+        Actualizar
+    </button>
+
+    <button type="submit" asp-page-handler="Eliminar">
+        Eliminar
+    </button>
+
+</form>
+
+<hr />
+
+<h3>Lista de Equipos</h3>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Equipo</th>
+        <th>Marca</th>
+        <th>Usuario ID</th>
+    </tr>
+
+    @foreach (var equipo in Model.ListaEquipos)
+    {
+        <tr>
+            <td>@equipo.EquipoId</td>
+            <td>@equipo.NombreEquipo</td>
+            <td>@equipo.Marca</td>
+            <td>@equipo.UsuarioId</td>
+        </tr>
+    }
+
+</table>
+

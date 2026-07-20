@@ -1,0 +1,59 @@
+﻿@page
+@model TallerReparacionesWeb.Pages.UsuariosModel
+
+<h1>Usuarios</h1>
+
+<form method="post">
+
+    <label>ID:</label>
+    <input asp-for="UsuarioId" />
+
+    <br /><br />
+
+    <label>Nombre:</label>
+    <input asp-for="Nombre" />
+
+    <br /><br />
+
+    <label>Correo:</label>
+    <input asp-for="Correo" />
+
+    <br /><br />
+
+    <button type="submit" asp-page-handler="Guardar">
+        Guardar
+    </button>
+
+    <button type="submit" asp-page-handler="Actualizar">
+        Actualizar
+    </button>
+
+    <button type="submit" asp-page-handler="Eliminar">
+        Eliminar
+    </button>
+
+</form>
+
+<hr />
+
+<h3>Lista de usuarios</h3>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+    </tr>
+
+    @foreach (var usuario in Model.ListaUsuarios)
+    {
+        <tr>
+            <td>@usuario.UsuarioId</td>
+            <td>@usuario.Nombre</td>
+            <td>@usuario.Correo</td>
+        </tr>
+    }
+
+</table>
+
